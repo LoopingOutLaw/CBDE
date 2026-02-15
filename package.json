@@ -1,0 +1,14 @@
+{
+  "name": "identity-hunt-nexus",
+  "version": "1.0.0",
+  "description": "Employee Lookup Application",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2"
+  },
+  "engines": {
+    "node": ">=14"
+  }
+}
