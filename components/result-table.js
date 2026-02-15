@@ -1,7 +1,6 @@
-
 console.log('ResultTable component loaded');
 class ResultTable extends HTMLElement {
-constructor() {
+    constructor() {
         super();
         this._data = null;
     }
@@ -42,7 +41,12 @@ constructor() {
             `;
             return;
         }
-        const { id, name, designation, department, joinDate } = this._data;
+        
+        const { id, name, designation, department, mobile, journeyMode, arrivalDate, arrivalTime, departureDate, departureTime, isActive } = this._data;
+        
+        const statusColor = isActive ? 'green' : 'red';
+        const statusText = isActive ? 'Active' : 'Inactive';
+        const nameColor = isActive ? '#059669' : '#dc2626';
 
         this.shadowRoot.innerHTML = `
             <style>
@@ -54,23 +58,17 @@ constructor() {
                     from { opacity: 0; transform: translateY(30px) scale(0.98); }
                     to { opacity: 1; transform: translateY(0) scale(1); }
                 }
-                @keyframes float {
-                    0%, 100% { transform: translateY(0); }
-                    50% { transform: translateY(-5px); }
-                }
-.card {
+                .card {
                     background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(248, 250, 252, 0.95) 100%);
                     backdrop-filter: blur(24px);
                     border: 1px solid rgba(226, 232, 240, 0.8);
                     box-shadow: 
                         0 25px 50px -12px rgba(0, 0, 0, 0.15),
                         0 0 0 1px rgba(255, 255, 255, 0.5) inset,
-                        0 -20px 60px -20px rgba(99, 102, 241, 0.1) inset;
+                        0 -20px 60px -20px rgba(14, 165, 233, 0.1) inset;
                     border-radius: 24px;
                     overflow: hidden;
                     position: relative;
-                    transform-style: preserve-3d;
-                    perspective: 1000px;
                 }
                 .card::before {
                     content: '';
@@ -79,22 +77,21 @@ constructor() {
                     left: 0;
                     right: 0;
                     height: 4px;
-                    background: linear-gradient(90deg, #6366f1, #8b5cf6, #14b8a6);
+                    background: linear-gradient(90deg, #0ea5e9, #0284c7, #06b6d4);
                     z-index: 1;
                 }
-.badge {
-                    background: linear-gradient(135deg, #eef2ff 0%, #e0e7ff 50%, #dbeafe 100%);
-                    border: 1px solid #c7d2fe;
-                    box-shadow: 
-                        0 2px 4px -1px rgba(99, 102, 241, 0.1);
+                .badge {
+                    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+                    border: 1px solid #7dd3fc;
+                    box-shadow: 0 2px 4px -1px rgba(14, 165, 233, 0.2);
                 }
-.avatar {
-                    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #14b8a6 100%);
+                .avatar {
+                    background: linear-gradient(135deg, #0ea5e9 0%, #06b6d4 100%);
                     box-shadow: 
-                        0 10px 25px -5px rgba(99, 102, 241, 0.4),
-                        0 0 0 4px rgba(99, 102, 241, 0.1);
+                        0 10px 25px -5px rgba(14, 165, 233, 0.4),
+                        0 0 0 4px rgba(14, 165, 233, 0.1);
                 }
-.row-card {
+                .row-card {
                     background: rgba(255, 255, 255, 0.6);
                     border: 1px solid rgba(226, 232, 240, 0.6);
                     border-radius: 16px;
@@ -105,11 +102,11 @@ constructor() {
                 }
                 .row-card:hover {
                     background: rgba(255, 255, 255, 0.98);
-                    border-color: rgba(99, 102, 241, 0.4);
+                    border-color: rgba(14, 165, 233, 0.4);
                     transform: translateY(-2px);
-                    box-shadow: 0 10px 20px -5px rgba(99, 102, 241, 0.2);
+                    box-shadow: 0 10px 20px -5px rgba(14, 165, 233, 0.2);
                 }
-.label {
+                .label {
                     color: #64748b;
                     font-size: 0.75rem;
                     font-weight: 700;
@@ -134,19 +131,19 @@ constructor() {
                     justify-content: center;
                     flex-shrink: 0;
                 }
-                .icon-primary { background: linear-gradient(135deg, #eef2ff, #e0e7ff); }
-                .icon-secondary { background: linear-gradient(135deg, #f0fdfa, #ccfbf1); }
+                .icon-primary { background: linear-gradient(135deg, #e0f2fe, #bae6fd); }
+                .icon-secondary { background: linear-gradient(135deg, #cffafe, #a5f3fc); }
                 .icon-neutral { background: linear-gradient(135deg, #f1f5f9, #e2e8f0); }
                 .status-badge {
-                    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
-                    border: 1px solid #86efac;
-                    box-shadow: 0 2px 8px -2px rgba(34, 197, 94, 0.3);
+                    background: linear-gradient(135deg, ${isActive ? '#dcfce7' : '#fee2e2'} 0%, ${isActive ? '#bbf7d0' : '#fecaca'} 100%);
+                    border: 1px solid ${isActive ? '#86efac' : '#fca5a5'};
+                    box-shadow: 0 2px 8px -2px ${isActive ? 'rgba(34, 197, 94, 0.3)' : 'rgba(239, 68, 68, 0.3)'};
                 }
                 .status-dot {
-                    box-shadow: 0 0 8px 2px rgba(34, 197, 94, 0.5);
+                    box-shadow: 0 0 8px 2px ${isActive ? 'rgba(34, 197, 94, 0.5)' : 'rgba(239, 68, 68, 0.5)'};
                 }
                 .print-btn {
-                    background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 100%);
+                    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
                     color: white;
                     padding: 0.625rem 1.25rem;
                     border-radius: 12px;
@@ -158,14 +155,14 @@ constructor() {
                     display: flex;
                     align-items: center;
                     gap: 0.5rem;
-                    box-shadow: 0 4px 14px -2px rgba(99, 102, 241, 0.4);
+                    box-shadow: 0 4px 14px -2px rgba(14, 165, 233, 0.4);
                 }
                 .print-btn:hover {
                     transform: translateY(-2px);
-                    box-shadow: 0 8px 25px -4px rgba(99, 102, 241, 0.5);
+                    box-shadow: 0 8px 25px -4px rgba(14, 165, 233, 0.5);
                 }
-.header-glow {
-                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e0e7ff 100%);
+                .header-glow {
+                    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 50%, #e0f2fe 100%);
                     position: relative;
                     overflow: hidden;
                 }
@@ -176,23 +173,9 @@ constructor() {
                     left: 0;
                     right: 0;
                     height: 1px;
-                    background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.3), transparent);
+                    background: linear-gradient(90deg, transparent, rgba(14, 165, 233, 0.3), transparent);
                 }
-                .header-glow::before {
-                    content: '';
-                    position: absolute;
-                    top: 0;
-                    left: 0;
-                    right: 0;
-                    height: 100%;
-                    background: linear-gradient(135deg, rgba(99, 102, 241, 0.05) 0%, rgba(20, 184, 166, 0.05) 100%);
-                    opacity: 0;
-                    transition: opacity 0.3s ease;
-                }
-                .header-glow:hover::before {
-                    opacity: 1;
-                }
-</style>
+            </style>
             
             <div class="card max-w-4xl mx-auto">
                 <!-- Header -->
@@ -203,7 +186,7 @@ constructor() {
                                 ${name.charAt(0)}
                             </div>
                             <div>
-                                <h2 class="text-3xl font-bold text-slate-800 mb-1">${name}</h2>
+                                <h2 class="text-3xl font-bold mb-1" style="color: ${nameColor};">${name}</h2>
                                 <div class="flex items-center gap-3 mt-2">
                                     <span class="badge inline-flex items-center px-4 py-1.5 rounded-full text-sm font-semibold text-primary-700">
                                         <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 6px;">
@@ -217,8 +200,8 @@ constructor() {
                         </div>
                         <div class="text-right hidden sm:block">
                             <div class="status-badge inline-flex items-center gap-2 px-4 py-2 rounded-full">
-                                <span class="status-dot w-2.5 h-2.5 bg-green-500 rounded-full animate-pulse"></span>
-                                <span class="text-green-700 font-semibold text-sm">Active</span>
+                                <span class="status-dot w-2.5 h-2.5 bg-${statusColor}-500 rounded-full animate-pulse"></span>
+                                <span class="text-${statusColor}-700 font-semibold text-sm">${statusText}</span>
                             </div>
                         </div>
                     </div>
@@ -230,12 +213,12 @@ constructor() {
                         <div class="label">Designation</div>
                         <div class="value">
                             <div class="icon-box icon-primary">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="2" y="7" width="20" height="14" rx="2" ry="2"></rect>
                                     <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path>
                                 </svg>
                             </div>
-                            <span class="text-slate-700">${designation}</span>
+                            <span class="text-slate-700" style="font-size: 0.95rem;">${designation}</span>
                         </div>
                     </div>
 
@@ -243,7 +226,7 @@ constructor() {
                         <div class="label">Department</div>
                         <div class="value">
                             <div class="icon-box icon-secondary">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
                                     <circle cx="9" cy="7" r="4"></circle>
                                     <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
@@ -255,30 +238,58 @@ constructor() {
                     </div>
 
                     <div class="row-card p-5">
-                        <div class="label">Join Date</div>
+                        <div class="label">Mobile</div>
                         <div class="value">
                             <div class="icon-box icon-neutral">
                                 <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                                </svg>
+                            </div>
+                            <span class="text-slate-600">${mobile || 'N/A'}</span>
+                        </div>
+                    </div>
+
+                    <div class="row-card p-5">
+                        <div class="label">Journey Mode</div>
+                        <div class="value">
+                            <div class="icon-box icon-neutral">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <path d="M17 8l4-4-4-4"></path>
+                                    <path d="M3 12v9a3 3 0 0 0 3 3h12"></path>
+                                    <path d="M21 4H10a4 4 0 0 0-4 4v2"></path>
+                                </svg>
+                            </div>
+                            <span class="text-slate-600">${journeyMode}</span>
+                        </div>
+                    </div>
+
+                    <div class="row-card p-5">
+                        <div class="label">Arrival</div>
+                        <div class="value">
+                            <div class="icon-box icon-primary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                     <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
                                     <line x1="16" y1="2" x2="16" y2="6"></line>
                                     <line x1="8" y1="2" x2="8" y2="6"></line>
                                     <line x1="3" y1="10" x2="21" y2="10"></line>
                                 </svg>
                             </div>
-                            <span class="text-slate-600">${new Date(joinDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</span>
+                            <span class="text-slate-600" style="font-size: 0.95rem;">${this.formatDateTime(arrivalDate, arrivalTime)}</span>
                         </div>
                     </div>
 
                     <div class="row-card p-5">
-                        <div class="label">Tenure</div>
+                        <div class="label">Departure</div>
                         <div class="value">
-                            <div class="icon-box icon-neutral">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#64748b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                    <circle cx="12" cy="12" r="10"></circle>
-                                    <polyline points="12 6 12 12 16 14"></polyline>
+                            <div class="icon-box icon-secondary">
+                                <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06b6d4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                                    <line x1="16" y1="2" x2="16" y2="6"></line>
+                                    <line x1="8" y1="2" x2="8" y2="6"></line>
+                                    <line x1="3" y1="10" x2="21" y2="10"></line>
                                 </svg>
                             </div>
-                            <span class="text-slate-600">${this.calculateTenure(joinDate)}</span>
+                            <span class="text-slate-600" style="font-size: 0.95rem;">${this.formatDateTime(departureDate, departureTime)}</span>
                         </div>
                     </div>
                 </div>
@@ -297,20 +308,23 @@ constructor() {
                 </div>
             </div>
         `;
-}
+    }
 
-    calculateTenure(joinDate) {
-        const start = new Date(joinDate);
-        const now = new Date();
-        const diffTime = Math.abs(now - start);
-        const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
-        const years = Math.floor(diffDays / 365);
-        const months = Math.floor((diffDays % 365) / 30);
+    formatDateTime(date, time) {
+        if (!date && !time) return 'N/A';
+        if (!date) return time || 'N/A';
         
-        if (years > 0) {
-            return `${years} year${years > 1 ? 's' : ''} ${months > 0 ? months + ' mo' : ''}`;
+        try {
+            const dateObj = new Date(date);
+            const formattedDate = dateObj.toLocaleDateString('en-US', { 
+                year: 'numeric', 
+                month: 'short', 
+                day: 'numeric' 
+            });
+            return time ? `${formattedDate}, ${time}` : formattedDate;
+        } catch (e) {
+            return `${date}${time ? ', ' + time : ''}`;
         }
-        return `${months} month${months > 1 ? 's' : ''}`;
     }
 }
 

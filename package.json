@@ -1,7 +1,7 @@
 {
   "name": "identity-hunt-nexus",
-  "version": "1.0.0",
-  "description": "Employee Lookup Application",
+  "version": "2.0.0",
+  "description": "Employee Lookup Application with Admin Panel",
   "scripts": {
     "start": "node server.js"
   },

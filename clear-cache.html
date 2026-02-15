@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Clear Cache - Identity Hunt Nexus</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 to-blue-100 min-h-screen flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl shadow-2xl p-8 max-w-md w-full">
+        <div class="text-center mb-6">
+            <div class="inline-flex items-center justify-center w-16 h-16 bg-red-100 rounded-full mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="3 6 5 6 21 6"></polyline>
+                    <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                    <line x1="10" y1="11" x2="10" y2="17"></line>
+                    <line x1="14" y1="11" x2="14" y2="17"></line>
+                </svg>
+            </div>
+            <h1 class="text-2xl font-bold text-gray-800 mb-2">Clear Browser Cache</h1>
+            <p class="text-gray-600">This will reset all employee data to the latest version</p>
+        </div>
+
+        <div class="bg-yellow-50 border-l-4 border-yellow-400 p-4 mb-6">
+            <p class="text-sm text-yellow-800 font-medium">
+                ⚠️ This will clear all cached data and status changes you made in the admin panel.
+            </p>
+        </div>
+
+        <div class="space-y-3 mb-6">
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span class="text-sm text-gray-700">Reset to 22 employees (including CBDE022)</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span class="text-sm text-gray-700">Clear all status changes</span>
+            </div>
+            <div class="flex items-center gap-3 p-3 bg-gray-50 rounded-lg">
+                <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                <span class="text-sm text-gray-700">Update to latest data version</span>
+            </div>
+        </div>
+
+        <button 
+            onclick="clearCache()" 
+            class="w-full bg-gradient-to-r from-red-500 to-red-600 text-white font-bold py-3 px-6 rounded-xl hover:shadow-lg transition-all duration-300 mb-3"
+        >
+            Clear Cache & Reset Data
+        </button>
+
+        <a href="login.html" class="block w-full text-center bg-gray-100 text-gray-700 font-semibold py-3 px-6 rounded-xl hover:bg-gray-200 transition-colors">
+            Back to Login
+        </a>
+
+        <div id="message" class="mt-6 p-4 rounded-lg text-center font-semibold hidden"></div>
+    </div>
+
+    <script>
+        function clearCache() {
+            // Clear all localStorage
+            localStorage.clear();
+            
+            const messageDiv = document.getElementById('message');
+            messageDiv.classList.remove('hidden');
+            messageDiv.classList.add('bg-green-100', 'text-green-700');
+            messageDiv.innerHTML = `
+                ✅ Cache cleared successfully!<br>
+                <span class="text-sm">Redirecting to login page...</span>
+            `;
+            
+            // Redirect to login after 2 seconds
+            setTimeout(() => {
+                window.location.href = 'login.html';
+            }, 2000);
+        }
+
+        // Show current cache info
+        window.onload = function() {
+            const stored = localStorage.getItem('employees');
+            const version = localStorage.getItem('employeesVersion');
+            
+            if (stored) {
+                const employees = JSON.parse(stored);
+                console.log('Current employees in cache:', employees.length);
+                console.log('Current version:', version || 'Not set');
+            } else {
+                console.log('No cached data found');
+            }
+        }
+    </script>
+</body>
+</html>

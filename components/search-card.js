@@ -1,4 +1,3 @@
-
 console.log('SearchCard component loaded');
 class SearchCard extends HTMLElement {
     constructor() {
@@ -27,20 +26,21 @@ class SearchCard extends HTMLElement {
                     display: flex;
                     align-items: center;
                     background: rgba(255, 255, 255, 0.95);
-                    border: 2px solid #e2e8f0;
-                    border-radius: 16px;
+                    border: 2px solid #e0f2fe;
+                    border-radius: 20px;
                     padding: 6px;
                     transition: all 0.3s ease;
-                    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+                    box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.1);
                 }
                 .search-box:focus-within {
-                    border-color: #6366f1;
-                    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1), 0 10px 25px -5px rgba(99, 102, 241, 0.15);
+                    border-color: #0ea5e9;
+                    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1), 0 10px 25px -5px rgba(14, 165, 233, 0.2);
+                    transform: translateY(-2px);
                 }
                 .search-icon {
                     position: absolute;
                     left: 20px;
-                    color: #94a3b8;
+                    color: #64748b;
                     pointer-events: none;
                 }
                 input {
@@ -49,56 +49,64 @@ class SearchCard extends HTMLElement {
                     border: none;
                     background: transparent;
                     font-size: 16px;
+                    font-weight: 500;
                     color: #1e293b;
                     outline: none;
                 }
                 input::placeholder {
                     color: #94a3b8;
+                    font-weight: 400;
                 }
                 button {
-                    padding: 12px 28px;
-                    background: #6366f1;
+                    padding: 13px 30px;
+                    background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
                     color: white;
                     font-weight: 600;
                     font-size: 15px;
                     border: none;
-                    border-radius: 12px;
+                    border-radius: 14px;
                     cursor: pointer;
-                    transition: all 0.2s ease;
+                    transition: all 0.3s ease;
                     display: flex;
                     align-items: center;
                     gap: 8px;
+                    box-shadow: 0 4px 12px -2px rgba(14, 165, 233, 0.4);
                 }
                 button:hover {
-                    background: #4f46e5;
-                    transform: translateY(-1px);
+                    background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
+                    transform: translateY(-2px);
+                    box-shadow: 0 8px 20px -4px rgba(14, 165, 233, 0.5);
                 }
                 button:active {
                     transform: translateY(0);
                 }
                 .hint {
-                    margin-top: 12px;
+                    margin-top: 14px;
                     text-align: center;
                 }
                 .hint span {
                     display: inline-flex;
                     align-items: center;
-                    gap: 6px;
-                    padding: 6px 14px;
-                    background: rgba(255, 255, 255, 0.7);
-                    border: 1px solid #e2e8f0;
-                    border-radius: 20px;
-                    font-size: 12px;
+                    gap: 8px;
+                    padding: 8px 16px;
+                    background: rgba(255, 255, 255, 0.8);
+                    border: 1px solid #e0f2fe;
+                    border-radius: 24px;
+                    font-size: 13px;
+                    font-weight: 500;
                     color: #64748b;
+                    box-shadow: 0 2px 8px -2px rgba(14, 165, 233, 0.1);
                 }
                 .kbd {
-                    padding: 2px 8px;
-                    background: #f1f5f9;
+                    padding: 3px 9px;
+                    background: linear-gradient(135deg, #f8fafc, #f1f5f9);
                     border: 1px solid #cbd5e1;
                     border-radius: 6px;
-                    font-family: monospace;
+                    font-family: 'Courier New', monospace;
                     font-size: 11px;
+                    font-weight: 600;
                     color: #475569;
+                    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
                 }
             </style>
             <div class="search-wrapper">
@@ -116,12 +124,16 @@ class SearchCard extends HTMLElement {
                         autocomplete="off"
                     >
                     <button id="searchBtn">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <path d="m21 21-4.35-4.35"></path>
+                        </svg>
                         Search
                     </button>
                 </div>
                 <div class="hint">
                     <span>
-                        Try: EMP001, EMP002, EMP003 or press <span class="kbd">Ctrl K</span>
+                        Try: CBDE001, CBDE002, CBDE003 or press <span class="kbd">Enter</span>
                     </span>
                 </div>
             </div>
@@ -142,7 +154,7 @@ class SearchCard extends HTMLElement {
                     composed: true
                 });
                 this.dispatchEvent(searchEvent);
-                console.log('Search triggered with ID:', value); // Debug log
+                console.log('Search triggered with ID:', value);
             }
         };
 

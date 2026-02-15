@@ -4,38 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Identity Hunt Nexus | Employee Lookup</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Crimson+Pro:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./style.css">
-<script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
     <script src="https://unpkg.com/feather-icons"></script>
     <script>
+        // Check authentication
+        if (!localStorage.getItem('userRole')) {
+            window.location.href = 'login.html';
+        }
+        
         tailwind.config = {
             theme: {
                 extend: {
+                    fontFamily: {
+                        'display': ['Outfit', 'sans-serif'],
+                        'serif': ['Crimson Pro', 'serif'],
+                    },
                     colors: {
                         primary: {
-                            50: '#eef2ff',
-                            100: '#e0e7ff',
-                            200: '#c7d2fe',
-                            300: '#a5b4fc',
-                            400: '#818cf8',
-                            500: '#6366f1',
-                            600: '#4f46e5',
-                            700: '#4338ca',
-                            800: '#3730a3',
-                            900: '#312e81',
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
                         },
-                        secondary: {
-                            50: '#f0fdfa',
-                            100: '#ccfbf1',
-                            200: '#99f6e4',
-                            300: '#5eead4',
-                            400: '#2dd4bf',
-                            500: '#14b8a6',
-                            600: '#0d9488',
-                            700: '#0f766e',
-                            800: '#115e59',
-                            900: '#134e4a',
+                        accent: {
+                            500: '#f59e0b',
+                            600: '#d97706',
                         }
                     },
                     animation: {
@@ -62,54 +66,62 @@
             }
         }
     </script>
+    <style>
+        body {
+            font-family: 'Outfit', sans-serif;
+        }
+    </style>
 </head>
-<body class="bg-slate-50 min-h-screen font-sans text-slate-800 overflow-x-hidden">
+<body class="bg-gradient-to-br from-slate-50 via-blue-50 to-cyan-50 min-h-screen font-sans text-slate-800 overflow-x-hidden">
     
     <!-- Background Elements -->
     <div class="fixed inset-0 overflow-hidden pointer-events-none">
-        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
-        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 2s;"></div>
-        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-blue-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-cyan-200 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-blue-300 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-float" style="animation-delay: 4s;"></div>
     </div>
+    
     <!-- Navbar Component -->
     <script src="./components/navbar.js"></script>
-<custom-navbar></custom-navbar>
+    <custom-navbar></custom-navbar>
 
     <!-- Main Content -->
     <main class="relative z-10 container mx-auto px-4 py-12 max-w-5xl">
         
         <!-- Hero Section -->
         <div class="text-center mb-12 animate-slide-up">
-            <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary-600 to-secondary-500 bg-clip-text text-transparent mb-4">
-                Identity retrieval
+            <h1 class="text-5xl md:text-7xl font-bold bg-gradient-to-r from-primary-700 via-primary-600 to-cyan-600 bg-clip-text text-transparent mb-4">
+                Identity Retrieval
             </h1>
-            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto">
+            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto font-medium">
                 Search unique IDs for instant information retrieval
             </p>
-</div>
+        </div>
+        
         <!-- Search Component -->
         <script src="./components/search-card.js"></script>
-<custom-search-card></custom-search-card>
+        <custom-search-card></custom-search-card>
 
         <!-- Results Section -->
         <div id="results-container" class="mt-8 hidden">
             <script src="./components/result-table.js"></script>
-<custom-result-table></custom-result-table>
+            <custom-result-table></custom-result-table>
         </div>
 
         <!-- Empty State -->
         <div id="empty-state" class="mt-12 text-center animate-fade-in">
-            <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full mb-4 shadow-inner">
-                <i data-feather="search" class="w-12 h-12 text-slate-400"></i>
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-primary-100 to-cyan-100 rounded-full mb-4 shadow-inner">
+                <i data-feather="search" class="w-12 h-12 text-primary-500"></i>
             </div>
-            <p class="text-slate-500 text-lg">Enter a unique ID above to begin your search</p>
+            <p class="text-slate-500 text-lg font-medium">Enter a unique ID above to begin your search</p>
         </div>
-<!-- Loading State -->
+        
+        <!-- Loading State -->
         <div id="loading-state" class="hidden mt-12 text-center">
             <div class="inline-flex items-center justify-center">
                 <div class="w-12 h-12 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
             </div>
-            <p class="text-slate-500 mt-4 animate-pulse">Connecting to database...</p>
+            <p class="text-slate-500 mt-4 animate-pulse font-medium">Connecting to database...</p>
         </div>
 
     </main>
@@ -121,6 +133,7 @@
             <span id="toast-message" class="text-slate-700 font-medium">Error message</span>
         </div>
     </div>
+    
     <script>
         document.addEventListener('DOMContentLoaded', () => {
             feather.replace();
@@ -133,6 +146,5 @@
         });
     </script>
     <script src="./script.js"></script>
-    <!-- Remove huggingface script as it's not needed -->
 </body>
 </html>

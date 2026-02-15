@@ -1,5 +1,5 @@
-// Mock employee data based on the provided Excel sheet
-const employees = [
+// Enhanced employee data with active status
+let employees = [
     {
         id: 'CBDE001',
         name: 'Dr. Deepak K T',
@@ -10,7 +10,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '12:45:00',
         departureDate: '2026-02-18',
-        departureTime: '13:15:00'
+        departureTime: '13:15:00',
+        isActive: true
     },
     {
         id: 'CBDE002',
@@ -22,7 +23,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '12:45:00',
         departureDate: '2026-02-18',
-        departureTime: '13:15:00'
+        departureTime: '13:15:00',
+        isActive: true
     },
     {
         id: 'CBDE003',
@@ -34,7 +36,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '2.00 PM',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: false
     },
     {
         id: 'CBDE004',
@@ -46,7 +49,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '2.00PM',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE005',
@@ -58,7 +62,8 @@ const employees = [
         arrivalDate: '2026-02-14',
         arrivalTime: '6:00 p.m.',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE006',
@@ -70,7 +75,8 @@ const employees = [
         arrivalDate: '2026-02-14',
         arrivalTime: '18:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: false
     },
     {
         id: 'CBDE007',
@@ -82,7 +88,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '14:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE008',
@@ -94,7 +101,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '14:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE009',
@@ -106,7 +114,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '12.45 pm',
         departureDate: '2026-02-18',
-        departureTime: '13:15:00'
+        departureTime: '13:15:00',
+        isActive: true
     },
     {
         id: 'CBDE010',
@@ -118,7 +127,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '15:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: false
     },
     {
         id: 'CBDE011',
@@ -130,7 +140,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '15:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE012',
@@ -142,7 +153,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '15:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE013',
@@ -154,7 +166,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '15:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE014',
@@ -166,7 +179,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '19:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: false
     },
     {
         id: 'CBDE015',
@@ -178,7 +192,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '19:00:00',
         departureDate: '',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE016',
@@ -190,7 +205,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '17:00:00',
         departureDate: '2026-02-17',
-        departureTime: '8.00 PM'
+        departureTime: '8.00 PM',
+        isActive: true
     },
     {
         id: 'CBDE017',
@@ -202,7 +218,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '17:00:00',
         departureDate: '2026-02-17',
-        departureTime: '8.00 PM'
+        departureTime: '8.00 PM',
+        isActive: true
     },
     {
         id: 'CBDE018',
@@ -214,7 +231,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '19:30:00',
         departureDate: '2026-02-16',
-        departureTime: '13:15:00'
+        departureTime: '13:15:00',
+        isActive: false
     },
     {
         id: 'CBDE019',
@@ -226,7 +244,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '',
         departureDate: '2026-02-18',
-        departureTime: ''
+        departureTime: '',
+        isActive: true
     },
     {
         id: 'CBDE020',
@@ -238,7 +257,8 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '12:45:00',
         departureDate: '2026-02-18',
-        departureTime: '13:15 PM'
+        departureTime: '13:15 PM',
+        isActive: true
     },
     {
         id: 'CBDE021',
@@ -250,9 +270,46 @@ const employees = [
         arrivalDate: '2026-02-15',
         arrivalTime: '12:45:00',
         departureDate: '2026-02-18',
-        departureTime: '13:15 PM'
+        departureTime: '13:15 PM',
+        isActive: true
+    },
+    {
+        id: 'CBDE022',
+        name: 'Dr. Kailash Gupta',
+        designation: 'Mentor CBDE IIITDM Jabalpur',
+        department: 'Institute',
+        mobile: '',
+        journeyMode: 'AIR',
+        arrivalDate: '2026-02-15',
+        arrivalTime: '14:00:00',
+        departureDate: '2026-02-18',
+        departureTime: '15:00:00',
+        isActive: true
     }
 ];
+
+// Save to localStorage
+function saveEmployees() {
+    localStorage.setItem('employees', JSON.stringify(employees));
+    localStorage.setItem('employeesVersion', '2.0'); // Version tracking
+}
+
+// Load from localStorage
+function loadEmployees() {
+    const version = localStorage.getItem('employeesVersion');
+    const stored = localStorage.getItem('employees');
+    
+    // Force reload if version doesn't match or if we don't have all 22 employees
+    if (version !== '2.0' || !stored || JSON.parse(stored).length !== 22) {
+        console.log('🔄 Updating employee data to latest version...');
+        saveEmployees(); // Save the current data with all 22 employees
+    } else {
+        employees = JSON.parse(stored);
+    }
+}
+
+// Initialize
+loadEmployees();
 
 // Global function to handle search
 window.handleSearch = function(searchId) {
@@ -262,36 +319,67 @@ window.handleSearch = function(searchId) {
     const toast = document.getElementById('toast');
 
     // Show loading state
-    emptyState.classList.add('hidden');
-    loadingState.classList.remove('hidden');
-    resultsContainer.classList.add('hidden');
+    if (emptyState) emptyState.classList.add('hidden');
+    if (loadingState) loadingState.classList.remove('hidden');
+    if (resultsContainer) resultsContainer.classList.add('hidden');
 
     // Simulate API call delay
     setTimeout(() => {
-        loadingState.classList.add('hidden');
+        if (loadingState) loadingState.classList.add('hidden');
         
         const employee = employees.find(emp => emp.id.toLowerCase() === searchId.toLowerCase());
         
         if (employee) {
             // Show results
             const resultTable = document.querySelector('custom-result-table');
-            resultTable.data = employee;
-            resultsContainer.classList.remove('hidden');
+            if (resultTable) {
+                resultTable.data = employee;
+                resultsContainer.classList.remove('hidden');
+            }
         } else {
             // Show error toast
-            emptyState.classList.remove('hidden');
-            document.getElementById('toast-message').textContent = `No record found with Unique ID: ${searchId}`;
-            toast.classList.remove('translate-y-20', 'opacity-0');
-            
-            // Hide toast after 3 seconds
-            setTimeout(() => {
-                toast.classList.add('translate-y-20', 'opacity-0');
-            }, 3000);
+            if (emptyState) emptyState.classList.remove('hidden');
+            if (toast) {
+                document.getElementById('toast-message').textContent = `No record found with ID: ${searchId}`;
+                toast.classList.remove('translate-y-20', 'opacity-0');
+                
+                // Hide toast after 3 seconds
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                }, 3000);
+            }
         }
-    }, 1500);
+    }, 1000);
+};
+
+// Export for admin panel
+window.getEmployees = function() {
+    return employees;
+};
+
+window.updateEmployee = function(id, updates) {
+    const index = employees.findIndex(emp => emp.id === id);
+    if (index !== -1) {
+        employees[index] = { ...employees[index], ...updates };
+        saveEmployees();
+        return true;
+    }
+    return false;
+};
+
+window.toggleEmployeeStatus = function(id) {
+    const employee = employees.find(emp => emp.id === id);
+    if (employee) {
+        employee.isActive = !employee.isActive;
+        saveEmployees();
+        return employee.isActive;
+    }
+    return null;
 };
 
 // Initialize Feather Icons when DOM is loaded
 document.addEventListener('DOMContentLoaded', () => {
-    feather.replace();
+    if (typeof feather !== 'undefined') {
+        feather.replace();
+    }
 });
