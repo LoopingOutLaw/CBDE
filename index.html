@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Identity Hunt Nexus | Employee Lookup</title>
+    <link rel="stylesheet" href="./style.css">
+<script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            200: '#c7d2fe',
+                            300: '#a5b4fc',
+                            400: '#818cf8',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            800: '#3730a3',
+                            900: '#312e81',
+                        },
+                        secondary: {
+                            50: '#f0fdfa',
+                            100: '#ccfbf1',
+                            200: '#99f6e4',
+                            300: '#5eead4',
+                            400: '#2dd4bf',
+                            500: '#14b8a6',
+                            600: '#0d9488',
+                            700: '#0f766e',
+                            800: '#115e59',
+                            900: '#134e4a',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'slide-up': 'slideUp 0.5s ease-out forwards',
+                        'fade-in': 'fadeIn 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 min-h-screen font-sans text-slate-800 overflow-x-hidden">
+    
+    <!-- Background Elements -->
+    <div class="fixed inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-primary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float"></div>
+        <div class="absolute -bottom-40 -left-40 w-96 h-96 bg-secondary-300 rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-float" style="animation-delay: 2s;"></div>
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-96 h-96 bg-purple-300 rounded-full mix-blend-multiply filter blur-3xl opacity-20 animate-float" style="animation-delay: 4s;"></div>
+    </div>
+    <!-- Navbar Component -->
+    <script src="./components/navbar.js"></script>
+<custom-navbar></custom-navbar>
+
+    <!-- Main Content -->
+    <main class="relative z-10 container mx-auto px-4 py-12 max-w-5xl">
+        
+        <!-- Hero Section -->
+        <div class="text-center mb-12 animate-slide-up">
+            <h1 class="text-4xl md:text-6xl font-bold bg-gradient-to-r from-primary-600 to-secondary-500 bg-clip-text text-transparent mb-4">
+                Identity retrieval
+            </h1>
+            <p class="text-slate-600 text-lg md:text-xl max-w-2xl mx-auto">
+                Search unique IDs for instant information retrieval
+            </p>
+</div>
+        <!-- Search Component -->
+        <script src="./components/search-card.js"></script>
+<custom-search-card></custom-search-card>
+
+        <!-- Results Section -->
+        <div id="results-container" class="mt-8 hidden">
+            <script src="./components/result-table.js"></script>
+<custom-result-table></custom-result-table>
+        </div>
+
+        <!-- Empty State -->
+        <div id="empty-state" class="mt-12 text-center animate-fade-in">
+            <div class="inline-flex items-center justify-center w-24 h-24 bg-gradient-to-br from-slate-100 to-slate-200 rounded-full mb-4 shadow-inner">
+                <i data-feather="search" class="w-12 h-12 text-slate-400"></i>
+            </div>
+            <p class="text-slate-500 text-lg">Enter a unique ID above to begin your search</p>
+        </div>
+<!-- Loading State -->
+        <div id="loading-state" class="hidden mt-12 text-center">
+            <div class="inline-flex items-center justify-center">
+                <div class="w-12 h-12 border-4 border-primary-200 border-t-primary-600 rounded-full animate-spin"></div>
+            </div>
+            <p class="text-slate-500 mt-4 animate-pulse">Connecting to database...</p>
+        </div>
+
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 transform translate-y-20 opacity-0 transition-all duration-300 z-50">
+        <div class="bg-white border-l-4 border-red-500 shadow-xl rounded-lg p-4 flex items-center gap-3 max-w-sm">
+            <i data-feather="alert-circle" class="text-red-500 w-5 h-5"></i>
+            <span id="toast-message" class="text-slate-700 font-medium">Error message</span>
+        </div>
+    </div>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            feather.replace();
+            
+            // Debug event listener
+            document.addEventListener('search-triggered', (e) => {
+                console.log('Search event received:', e.detail);
+                window.handleSearch(e.detail.searchId);
+            });
+        });
+    </script>
+    <script src="./script.js"></script>
+    <!-- Remove huggingface script as it's not needed -->
+</body>
+</html>
